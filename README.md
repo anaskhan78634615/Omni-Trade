@@ -1,0 +1,17 @@
+# OmniTrade V1
+Personal educational paper trading prototype. No real orders or broker credentials.
+
+## Local demo
+Run `python -m http.server 8000` from this directory and open http://localhost:8000. Choose Use local demo. Python HTTP server only serves static files; hosted Python endpoints are not available locally through this command.
+
+## GitHub / Vercel
+Upload this directory's contents to a private GitHub repository. Import the repository into Vercel as an Other project, with the root directory containing index.html. Configure environment variables OMNI_USER and OMNI_PASSWORD (a long unique password), then deploy. HTTPS is required for owner authentication outside localhost. The Python functions use the standard library. Deployment has not been verified on a live Vercel account. If deployment fails, inspect the build logs and verify Python function discovery and static output settings. Do not put passwords in source code. The static demo is intentionally accessible without login; authentication protects Python endpoints, not the entire website. No persistent private data is stored. For private hosting use platform access protection where available. Basic authentication is sent over HTTPS on each request, held only in page memory; reload to sign out. No application-level rate limiting or MFA is implemented.
+
+## Install
+Open deployed HTTPS URL in a compatible browser and use Install or browser menu > Install app / Add to Home Screen. Offline static demo works after successful service worker caching. Python tests require connectivity.
+
+## Features and limits
+Mock OHLC and strict CSV adapter (header date,open,high,low,close; ascending ISO dates). Candle range and OHLC hover. Fixed SMA rule with adjustable parameters, browser and Python backtests, next-open fills, fees, open-price stop checks, mark-to-market ending equity, maximum drawdown. Manual virtual paper orders and replay. CSV reports and browser print to PDF. All trading state is session-only; theme persists. No arbitrary Python execution, external provider integration, live feeds, database, advanced indicator overlays or real orders. Results are educational and omit slippage, taxes, liquidity and intrabar stops. Not a production trading system.
+
+## Tests
+Run `python -m unittest discover -s tests` and `node --check app.js` if Node is installed.
