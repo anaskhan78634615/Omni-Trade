@@ -21,3 +21,8 @@ Market Watch and Charts now provide TradingView hosted ticker, quotes and advanc
 
 ## V3 update (supersedes V2 market-widget instructions)
 External TradingView widgets removed. Independent Canvas chart supports synthetic instrument series, CSV import per symbol/timeframe, candles/line/area, SMA/EMA/Bollinger, simple-window RSI and MACD line, volume, range and fullscreen. Synthetic timeframe choices generate separate illustrative series, not actual resampled market candles. CSV is held in memory and is not automatically shared with backtesting; import the same file in API Manager for existing backtests. No live feed or broker connection. Existing V2 simulation and authentication limitations remain. Browser/device testing not performed.
+
+## Login-first update (supersedes earlier demo instructions)
+The login screen is the only initial UI. No demo bypass. Successful server authentication opens Dashboard; Logout reloads and clears in-memory credentials and workspace. Every reload requires login. Static assets remain publicly accessible; the Python backtest endpoint requires authentication. This is not a full private-site access gateway.
+
+Local: run `python local_server.py` from the project root, enter a username and password, then open http://localhost:8000. Do not use `python -m http.server` because it cannot serve authentication. Vercel: set OMNI_USER and OMNI_PASSWORD in project environment variables and redeploy. Use HTTPS remotely. Offline login is not supported.
