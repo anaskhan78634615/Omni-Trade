@@ -15,3 +15,6 @@ Mock OHLC and strict CSV adapter (header date,open,high,low,close; ascending ISO
 
 ## Tests
 Run `python -m unittest discover -s tests` and `node --check app.js` if Node is installed.
+
+## V2 market display
+Market Watch and Charts now provide TradingView hosted ticker, quotes and advanced chart widgets, with selectable Indian instruments, search, timeframe and fullscreen controls. Internet access is required. No broker account or API key is used by these widgets. Exchange coverage, quote delay, symbol availability and widget controls are determined by TradingView. Widget data is not accessible to the simulation or Python engine; use mock data or an authorized historical CSV for those. The dashboard retains its independent simulation chart. External widgets are not cached offline. V1 authentication and storage limitations remain. Browser/device and external widget availability have not been verified.
