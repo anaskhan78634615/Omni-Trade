@@ -29,3 +29,9 @@ Local: run `python local_server.py` from the project root, enter a username and 
 
 ## V4 update
 Chart CSV datasets are saved in browser localStorage per instrument/timeframe. Storage is device/browser specific, not encrypted or cloud-synced. Clearing site data deletes them. Select a saved chart and use the simulation/backtest button to load the same rows; this resets virtual positions and reports. Remove saved CSV deletes that chart dataset. API Manager shows saved dataset count. Mock and CSV adapters only; external live providers, automatic feed refresh, connection monitoring and credential integration are not implemented. No real orders. Login and PWA behavior remain unchanged. CSV accepts ISO dates or ISO local date/time, chronological unique rows, optional volume. Use matching timeframe; no automatic resampling.
+
+## V5 CSV update
+Original NSE index CSV imports directly in Charts, API Manager or Backtesting. Handles BOM, whitespace, quoted fields, English month dates, day-first numeric dates, ISO dates, newest-first ordering, shares traded and turnover. Identical duplicate rows are removed; conflicting duplicates rejected. Common BSE-style aliases supported but no BSE sample was tested. Choose 1D for daily NSE data; no resampling. Chart imports retain V4 browser storage. Direct Backtesting imports are session-only. Live market feeds are not implemented; use official exchange charts separately. No broker connection or real orders.
+
+## V6 — educational data modes
+Live Market page explicitly reports that the external feed is disconnected and links to public exchange websites. API Manager identifies the planned read-only provider. No external API authentication, credential collection, automatic live refresh or order execution is implemented. Original NSE CSV parsing and existing local storage remain unchanged. Backtesting displays the selected dataset date range. Browser/device testing is not performed.
